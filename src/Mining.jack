@@ -1,0 +1,318 @@
+/*mine class create map. randomly put rock clusters  */
+
+class Mining{
+    //creating rock clusters 
+    field int clusterCount;
+    //creating hidden, true tile type 
+    field Array hiddenTile;
+    //creating stones that player curretnly sees
+    field Array visibleTile;
+    field int seed; // seed for random
+
+    //reserved position for player initial position and exit position
+    static int startTile;
+    static int exitTile;
+
+    field int gem1Count; // value 2 → 20 pts
+    field int gem2Count; // value 3 → 15 pts
+    field int gem3Count; // value 4 → 10 pts
+    field int gem4Count; // value 5 → 8 pts
+    field int gem5Count; // value 6 → 2 pts
+    field String sTitle;
+    field String sGem1;
+    field String sGem2;
+    field String sGem3;
+    field String sGem4;
+    field String sGem5;
+    field String sTotal;
+    field String sInstr1;
+    field String sInstr2;
+    field String sInstr3;
+    
+
+    method void placeClusters(){
+        //place rock clusters randomly on the map
+        //this produces a map with a set numer of rock clusters, each with a random gem inside (1-6)
+        var int i, x, content;
+        let i = 0; //intialize cluster count
+
+        while (i < clusterCount){
+            let x =  Random.randRange(99); // randomly pick any tile position
+            if ((hiddenTile[x] = 0) & ~(x = startTile) & ~(x = exitTile)){ // check if tile is empty and not start or exit tile
+                let hiddenTile[x] = Random.randRange(5) + 1; // place rock cluster with random gem inside (1-5)
+                let visibleTile[x] = 1; // show rock cover to the players
+                let i = i + 1; // increment cluster count
+            }
+        }
+        return;
+    }
+
+    method void placeTNT(){
+        //place TNT randomly among the rock clusters created in placeClusters function
+        var int i, x;
+        let i = 0; //intialize TNT count
+
+        while (i < 5){ // place 5 TNTs
+            let x = Random.randRange(99); // randomly pick any tile 
+            if ((hiddenTile[x] > 0) & ~(x = startTile) & ~(x = exitTile)) { // don't place if there is no rock or if it's start or exit tile
+                let hiddenTile[x] = -1; // place TNT
+                let i = i + 1; // increment TNT count
+            }
+        }
+        return;
+    }
+
+    method int rock_state(int index){
+        var int value;
+
+        let value = hiddenTile[index];
+        let visibleTile[index] = value;
+
+        if (value = 2) { let gem1Count = gem1Count + 1; }
+        if (value = 3) { let gem2Count = gem2Count + 1; }
+        if (value = 4) { let gem3Count = gem3Count + 1; }
+        if (value = 5) { let gem4Count = gem4Count + 1; }
+        if (value = 6) { let gem5Count = gem5Count + 1; }
+
+        //update score board when mining happens
+        //do drawScore();
+
+        return value;
+    }
+    
+    method int getScore() {
+        var int total;
+
+        let total = 0;
+
+        let total = total + (gem1Count * 20);
+        let total = total + (gem2Count * 15);
+        let total = total + (gem3Count * 10);
+        let total = total + (gem4Count * 8);
+        let total = total + (gem5Count * 2);
+
+        return total;
+    }
+
+    //constructor to initialize the map
+    constructor Mining new(){
+        var Mining this;
+        var int i;
+
+        let this = Memory.alloc(20); // allocate memory for 5 fields: clusterCount, hiddenTile, visibleTile, startTile, exitTile
+        
+        let hiddenTile = Array.new(100); // create an array of 100 tlies for a 10x10 map
+        let visibleTile = Array.new(100);
+        let clusterCount = 70; // set number of rock clusters
+        let startTile = 0; //top-left corner as player starting position
+        let exitTile = 99; //bottom-right corner as exit position
+        let sTitle = "SCORE";
+        let sGem1 = "Diamond (20): ";
+        let sGem2 = "Ruby (15): ";
+        let sGem3 = "Emerald (10): ";
+        let sGem4 = "Amethyst (8): ";
+        let sGem5 = "Sapphire (2): ";
+        let sTotal = "TOTAL: ";
+        let gem1Count = 0;
+        let gem2Count = 0;
+        let gem3Count = 0;
+        let gem4Count = 0;
+        let gem5Count = 0;
+        let sInstr1 = "Use arrow keys to move";
+        let sInstr2 = "Use space to break rocks!";
+        let sInstr3 = "Reach EXIT safely";
+
+        //initialize map by placing 0 in all tiles
+        let i = 0;
+        while (i < 100){
+            let hiddenTile[i]=0;
+            let visibleTile[i]=0;
+            let i = i +1;
+        }
+        // guarantee start & exit are empty
+        let hiddenTile[startTile] = 0;
+        let visibleTile[startTile] = 0;
+
+        let hiddenTile[exitTile] = 0;
+        let visibleTile[exitTile] = 0;
+        
+        do placeClusters(); // place rock clusters on the map   
+        do placeTNT(); // place TNT randomly among the rock clusters
+
+        return this;
+    }
+
+    method void drawMap(){
+        //draw map with rock clusters and 100 tiles
+        var int i,v,h;
+
+        let i = 0;
+        while (i < 100){
+            let v = visibleTile[i];
+            let h = hiddenTile[i];
+
+        if (v = 0){
+            // draw nothing if tile is not visible
+        }
+        else {
+            if (v = 1){
+                do drawSprite(Sprites.getRock(), i);
+            }
+            else {
+                // revealed tile
+                if (h = 1){
+                    do drawSprite(Sprites.getRock(), i);
+                }
+                else {
+                    if (h = -1){
+                        do drawSprite(Sprites.getTNT(), i);
+                    }
+                    else {
+                        if (h = 2){
+                            do drawSprite(Sprites.getGem1(), i);
+                        }
+                        else {
+                            if (h = 3){
+                                do drawSprite(Sprites.getGem2(), i);
+                            }
+                            else {
+                                if (h = 4){
+                                    do drawSprite(Sprites.getGem3(), i);
+                                }
+                                else {
+                                    if (h = 5){
+                                        do drawSprite(Sprites.getGem4(), i);
+                                    }
+                                    else {
+                                        if (h = 6){
+                                            do drawSprite(Sprites.getGem5(), i);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+            let i = i + 1;
+        }
+        //drawing exit last
+        do drawSprite(Sprites.getExit(), exitTile);
+
+        return;
+    }
+
+    method void drawSprite(Array sprite, int tileIndex) {
+        var int tileX, tileY, memAddress, row;
+
+        var int q;
+        let q = tileIndex / 10;
+        let tileX = (tileIndex - (q * 10)) * 16;
+        let tileY = (tileIndex / 10) * 16;
+
+        let memAddress = 16384 + (tileY * 32) + (tileX / 16);
+
+        let row = 0;
+        while (row < 16) {
+            do Memory.poke(memAddress + (row * 32), sprite[row]);
+            let row = row + 1;
+        }
+
+        return;
+    }
+
+    method void clearTile(int index) {
+    let hiddenTile[index] = 0;
+    let visibleTile[index] = 0;
+    return;
+    }
+
+    method boolean canMove(int r, int c) {
+    var int idx;
+
+    let idx = r * 10 + c;
+
+    // walkable if tile is empty or already revealed
+    if (visibleTile[idx] = 0) {
+        return true;
+    }
+
+    if (visibleTile[idx] > 1) {
+        return true;
+    }
+
+    return false;
+    }
+
+    method void drawTile(int i) {
+    var int v, h;
+
+    let v = visibleTile[i];
+    let h = hiddenTile[i];
+
+    if (v = 1) {
+        do drawSprite(Sprites.getRock(), i);
+    }
+    else {
+        if (h = -1) {
+            do drawSprite(Sprites.getTNT(), i);
+        }
+        else {
+            if (h > 1) {
+                do drawSprite(Sprites.getGem1(), i); // simplify for now
+            }
+        }
+    }
+
+    return;
+    }
+ 
+    method int getHidden(int index) {
+    return hiddenTile[index];
+    }
+
+    method void drawScore() {
+        // ===== INSTRUCTIONS =====
+    do Output.moveCursor(0, 24);
+    do Output.printString(sInstr1);
+
+    do Output.moveCursor(1, 24);
+    do Output.printString(sInstr2);
+
+    do Output.moveCursor(2, 24);
+    do Output.printString(sInstr3);
+
+        // ===== SCOREBOARD =====
+    //do Output.moveCursor(3, 24);
+    //do Output.printString(sTitle);
+
+    do Output.moveCursor(4, 24);
+    do Output.printString(sGem1);
+    do Output.printInt(gem1Count);
+
+    do Output.moveCursor(6, 24);
+    do Output.printString(sGem2);
+    do Output.printInt(gem2Count);
+
+    do Output.moveCursor(8, 24);
+    do Output.printString(sGem3);
+    do Output.printInt(gem3Count);
+
+    do Output.moveCursor(10, 24);
+    do Output.printString(sGem4);
+    do Output.printInt(gem4Count);
+
+    do Output.moveCursor(12, 24);
+    do Output.printString(sGem5);
+    do Output.printInt(gem5Count);
+
+    do Output.moveCursor(15, 24);
+    do Output.printString(sTotal);
+    do Output.printInt(getScore());
+
+    return;
+    }
+
+
+}

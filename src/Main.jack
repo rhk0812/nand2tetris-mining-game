@@ -1,0 +1,35 @@
+class Main {
+
+    function void main() {
+
+        var Game game;
+        var int seed;
+        do Output.init();
+        // Title Screen
+        do Screen.clearScreen();
+
+        do Output.moveCursor(5, 10);
+        do Output.printString("MINING GAME");
+
+        do Output.moveCursor(7, 5);
+        do Output.printString("Press any key to start");
+
+        // wait for key and generate seed
+        let seed = 0;
+        while (Keyboard.keyPressed() = 0) {
+            let seed = seed + 1;
+        }
+
+        // initialize systems
+        do Random.setSeed(seed);
+        do Sprites.init();
+
+        do Screen.clearScreen();
+
+        // create and run GAME (ONLY THIS)
+        let game = Game.new();
+        do game.run();
+
+        return;
+    }
+}

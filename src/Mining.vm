@@ -1,0 +1,1070 @@
+function Mining.placeClusters 3
+    push argument 0
+    pop pointer 0
+    push constant 0
+    pop local 0
+label Mining_0
+    push local 0
+    push this 0
+    lt
+    not
+    if-goto Mining_1
+    push constant 99
+    call Random.randRange 1
+    pop local 1
+    push local 1
+    push this 1
+    add
+    pop pointer 1
+    push that 0
+    push constant 0
+    eq
+    push local 1
+    push static 0
+    eq
+    not
+    and
+    push local 1
+    push static 1
+    eq
+    not
+    and
+    not
+    if-goto Mining_3
+    push local 1
+    push this 1
+    add
+    push constant 5
+    call Random.randRange 1
+    push constant 1
+    add
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push local 1
+    push this 2
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push local 0
+    push constant 1
+    add
+    pop local 0
+    goto Mining_2
+label Mining_3
+label Mining_2
+    goto Mining_0
+label Mining_1
+    push constant 0
+    return
+function Mining.placeTNT 2
+    push argument 0
+    pop pointer 0
+    push constant 0
+    pop local 0
+label Mining_4
+    push local 0
+    push constant 5
+    lt
+    not
+    if-goto Mining_5
+    push constant 99
+    call Random.randRange 1
+    pop local 1
+    push local 1
+    push this 1
+    add
+    pop pointer 1
+    push that 0
+    push constant 0
+    gt
+    push local 1
+    push static 0
+    eq
+    not
+    and
+    push local 1
+    push static 1
+    eq
+    not
+    and
+    not
+    if-goto Mining_7
+    push local 1
+    push this 1
+    add
+    push constant 1
+    neg
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push local 0
+    push constant 1
+    add
+    pop local 0
+    goto Mining_6
+label Mining_7
+label Mining_6
+    goto Mining_4
+label Mining_5
+    push constant 0
+    return
+function Mining.rock_state 1
+    push argument 0
+    pop pointer 0
+    push argument 1
+    push this 1
+    add
+    pop pointer 1
+    push that 0
+    pop local 0
+    push argument 1
+    push this 2
+    add
+    push local 0
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push local 0
+    push constant 2
+    eq
+    not
+    if-goto Mining_9
+    push this 4
+    push constant 1
+    add
+    pop this 4
+    goto Mining_8
+label Mining_9
+label Mining_8
+    push local 0
+    push constant 3
+    eq
+    not
+    if-goto Mining_11
+    push this 5
+    push constant 1
+    add
+    pop this 5
+    goto Mining_10
+label Mining_11
+label Mining_10
+    push local 0
+    push constant 4
+    eq
+    not
+    if-goto Mining_13
+    push this 6
+    push constant 1
+    add
+    pop this 6
+    goto Mining_12
+label Mining_13
+label Mining_12
+    push local 0
+    push constant 5
+    eq
+    not
+    if-goto Mining_15
+    push this 7
+    push constant 1
+    add
+    pop this 7
+    goto Mining_14
+label Mining_15
+label Mining_14
+    push local 0
+    push constant 6
+    eq
+    not
+    if-goto Mining_17
+    push this 8
+    push constant 1
+    add
+    pop this 8
+    goto Mining_16
+label Mining_17
+label Mining_16
+    push local 0
+    return
+function Mining.getScore 1
+    push argument 0
+    pop pointer 0
+    push constant 0
+    pop local 0
+    push local 0
+    push this 4
+    push constant 20
+    call Math.multiply 2
+    add
+    pop local 0
+    push local 0
+    push this 5
+    push constant 15
+    call Math.multiply 2
+    add
+    pop local 0
+    push local 0
+    push this 6
+    push constant 10
+    call Math.multiply 2
+    add
+    pop local 0
+    push local 0
+    push this 7
+    push constant 8
+    call Math.multiply 2
+    add
+    pop local 0
+    push local 0
+    push this 8
+    push constant 2
+    call Math.multiply 2
+    add
+    pop local 0
+    push local 0
+    return
+function Mining.new 2
+    push constant 19
+    call Memory.alloc 1
+    pop pointer 0
+    push constant 20
+    call Memory.alloc 1
+    pop local 0
+    push constant 100
+    call Array.new 1
+    pop this 1
+    push constant 100
+    call Array.new 1
+    pop this 2
+    push constant 70
+    pop this 0
+    push constant 0
+    pop static 0
+    push constant 99
+    pop static 1
+    push constant 5
+    call String.new 1
+    push constant 83
+    call String.appendChar 2
+    push constant 67
+    call String.appendChar 2
+    push constant 79
+    call String.appendChar 2
+    push constant 82
+    call String.appendChar 2
+    push constant 69
+    call String.appendChar 2
+    pop this 9
+    push constant 14
+    call String.new 1
+    push constant 68
+    call String.appendChar 2
+    push constant 105
+    call String.appendChar 2
+    push constant 97
+    call String.appendChar 2
+    push constant 109
+    call String.appendChar 2
+    push constant 111
+    call String.appendChar 2
+    push constant 110
+    call String.appendChar 2
+    push constant 100
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 40
+    call String.appendChar 2
+    push constant 50
+    call String.appendChar 2
+    push constant 48
+    call String.appendChar 2
+    push constant 41
+    call String.appendChar 2
+    push constant 58
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    pop this 10
+    push constant 11
+    call String.new 1
+    push constant 82
+    call String.appendChar 2
+    push constant 117
+    call String.appendChar 2
+    push constant 98
+    call String.appendChar 2
+    push constant 121
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 40
+    call String.appendChar 2
+    push constant 49
+    call String.appendChar 2
+    push constant 53
+    call String.appendChar 2
+    push constant 41
+    call String.appendChar 2
+    push constant 58
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    pop this 11
+    push constant 14
+    call String.new 1
+    push constant 69
+    call String.appendChar 2
+    push constant 109
+    call String.appendChar 2
+    push constant 101
+    call String.appendChar 2
+    push constant 114
+    call String.appendChar 2
+    push constant 97
+    call String.appendChar 2
+    push constant 108
+    call String.appendChar 2
+    push constant 100
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 40
+    call String.appendChar 2
+    push constant 49
+    call String.appendChar 2
+    push constant 48
+    call String.appendChar 2
+    push constant 41
+    call String.appendChar 2
+    push constant 58
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    pop this 12
+    push constant 14
+    call String.new 1
+    push constant 65
+    call String.appendChar 2
+    push constant 109
+    call String.appendChar 2
+    push constant 101
+    call String.appendChar 2
+    push constant 116
+    call String.appendChar 2
+    push constant 104
+    call String.appendChar 2
+    push constant 121
+    call String.appendChar 2
+    push constant 115
+    call String.appendChar 2
+    push constant 116
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 40
+    call String.appendChar 2
+    push constant 56
+    call String.appendChar 2
+    push constant 41
+    call String.appendChar 2
+    push constant 58
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    pop this 13
+    push constant 14
+    call String.new 1
+    push constant 83
+    call String.appendChar 2
+    push constant 97
+    call String.appendChar 2
+    push constant 112
+    call String.appendChar 2
+    push constant 112
+    call String.appendChar 2
+    push constant 104
+    call String.appendChar 2
+    push constant 105
+    call String.appendChar 2
+    push constant 114
+    call String.appendChar 2
+    push constant 101
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 40
+    call String.appendChar 2
+    push constant 50
+    call String.appendChar 2
+    push constant 41
+    call String.appendChar 2
+    push constant 58
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    pop this 14
+    push constant 7
+    call String.new 1
+    push constant 84
+    call String.appendChar 2
+    push constant 79
+    call String.appendChar 2
+    push constant 84
+    call String.appendChar 2
+    push constant 65
+    call String.appendChar 2
+    push constant 76
+    call String.appendChar 2
+    push constant 58
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    pop this 15
+    push constant 0
+    pop this 4
+    push constant 0
+    pop this 5
+    push constant 0
+    pop this 6
+    push constant 0
+    pop this 7
+    push constant 0
+    pop this 8
+    push constant 22
+    call String.new 1
+    push constant 85
+    call String.appendChar 2
+    push constant 115
+    call String.appendChar 2
+    push constant 101
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 97
+    call String.appendChar 2
+    push constant 114
+    call String.appendChar 2
+    push constant 114
+    call String.appendChar 2
+    push constant 111
+    call String.appendChar 2
+    push constant 119
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 107
+    call String.appendChar 2
+    push constant 101
+    call String.appendChar 2
+    push constant 121
+    call String.appendChar 2
+    push constant 115
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 116
+    call String.appendChar 2
+    push constant 111
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 109
+    call String.appendChar 2
+    push constant 111
+    call String.appendChar 2
+    push constant 118
+    call String.appendChar 2
+    push constant 101
+    call String.appendChar 2
+    pop this 16
+    push constant 25
+    call String.new 1
+    push constant 85
+    call String.appendChar 2
+    push constant 115
+    call String.appendChar 2
+    push constant 101
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 115
+    call String.appendChar 2
+    push constant 112
+    call String.appendChar 2
+    push constant 97
+    call String.appendChar 2
+    push constant 99
+    call String.appendChar 2
+    push constant 101
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 116
+    call String.appendChar 2
+    push constant 111
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 98
+    call String.appendChar 2
+    push constant 114
+    call String.appendChar 2
+    push constant 101
+    call String.appendChar 2
+    push constant 97
+    call String.appendChar 2
+    push constant 107
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 114
+    call String.appendChar 2
+    push constant 111
+    call String.appendChar 2
+    push constant 99
+    call String.appendChar 2
+    push constant 107
+    call String.appendChar 2
+    push constant 115
+    call String.appendChar 2
+    push constant 33
+    call String.appendChar 2
+    pop this 17
+    push constant 17
+    call String.new 1
+    push constant 82
+    call String.appendChar 2
+    push constant 101
+    call String.appendChar 2
+    push constant 97
+    call String.appendChar 2
+    push constant 99
+    call String.appendChar 2
+    push constant 104
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 69
+    call String.appendChar 2
+    push constant 88
+    call String.appendChar 2
+    push constant 73
+    call String.appendChar 2
+    push constant 84
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 115
+    call String.appendChar 2
+    push constant 97
+    call String.appendChar 2
+    push constant 102
+    call String.appendChar 2
+    push constant 101
+    call String.appendChar 2
+    push constant 108
+    call String.appendChar 2
+    push constant 121
+    call String.appendChar 2
+    pop this 18
+    push constant 0
+    pop local 1
+label Mining_18
+    push local 1
+    push constant 100
+    lt
+    not
+    if-goto Mining_19
+    push local 1
+    push this 1
+    add
+    push constant 0
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push local 1
+    push this 2
+    add
+    push constant 0
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push local 1
+    push constant 1
+    add
+    pop local 1
+    goto Mining_18
+label Mining_19
+    push static 0
+    push this 1
+    add
+    push constant 0
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push static 0
+    push this 2
+    add
+    push constant 0
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push static 1
+    push this 1
+    add
+    push constant 0
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push static 1
+    push this 2
+    add
+    push constant 0
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push pointer 0
+    call Mining.placeClusters 1
+    pop temp 0
+    push pointer 0
+    call Mining.placeTNT 1
+    pop temp 0
+    push pointer 0
+    return
+function Mining.drawMap 3
+    push argument 0
+    pop pointer 0
+    push constant 0
+    pop local 0
+label Mining_20
+    push local 0
+    push constant 100
+    lt
+    not
+    if-goto Mining_21
+    push local 0
+    push this 2
+    add
+    pop pointer 1
+    push that 0
+    pop local 1
+    push local 0
+    push this 1
+    add
+    pop pointer 1
+    push that 0
+    pop local 2
+    push local 1
+    push constant 0
+    eq
+    not
+    if-goto Mining_23
+    goto Mining_22
+label Mining_23
+    push local 1
+    push constant 1
+    eq
+    not
+    if-goto Mining_25
+    push pointer 0
+    call Sprites.getRock 0
+    push local 0
+    call Mining.drawSprite 3
+    pop temp 0
+    goto Mining_24
+label Mining_25
+    push local 2
+    push constant 1
+    eq
+    not
+    if-goto Mining_27
+    push pointer 0
+    call Sprites.getRock 0
+    push local 0
+    call Mining.drawSprite 3
+    pop temp 0
+    goto Mining_26
+label Mining_27
+    push local 2
+    push constant 1
+    neg
+    eq
+    not
+    if-goto Mining_29
+    push pointer 0
+    call Sprites.getTNT 0
+    push local 0
+    call Mining.drawSprite 3
+    pop temp 0
+    goto Mining_28
+label Mining_29
+    push local 2
+    push constant 2
+    eq
+    not
+    if-goto Mining_31
+    push pointer 0
+    call Sprites.getGem1 0
+    push local 0
+    call Mining.drawSprite 3
+    pop temp 0
+    goto Mining_30
+label Mining_31
+    push local 2
+    push constant 3
+    eq
+    not
+    if-goto Mining_33
+    push pointer 0
+    call Sprites.getGem2 0
+    push local 0
+    call Mining.drawSprite 3
+    pop temp 0
+    goto Mining_32
+label Mining_33
+    push local 2
+    push constant 4
+    eq
+    not
+    if-goto Mining_35
+    push pointer 0
+    call Sprites.getGem3 0
+    push local 0
+    call Mining.drawSprite 3
+    pop temp 0
+    goto Mining_34
+label Mining_35
+    push local 2
+    push constant 5
+    eq
+    not
+    if-goto Mining_37
+    push pointer 0
+    call Sprites.getGem4 0
+    push local 0
+    call Mining.drawSprite 3
+    pop temp 0
+    goto Mining_36
+label Mining_37
+    push local 2
+    push constant 6
+    eq
+    not
+    if-goto Mining_39
+    push pointer 0
+    call Sprites.getGem5 0
+    push local 0
+    call Mining.drawSprite 3
+    pop temp 0
+    goto Mining_38
+label Mining_39
+label Mining_38
+label Mining_36
+label Mining_34
+label Mining_32
+label Mining_30
+label Mining_28
+label Mining_26
+label Mining_24
+label Mining_22
+    push local 0
+    push constant 1
+    add
+    pop local 0
+    goto Mining_20
+label Mining_21
+    push pointer 0
+    call Sprites.getExit 0
+    push static 1
+    call Mining.drawSprite 3
+    pop temp 0
+    push constant 0
+    return
+function Mining.drawSprite 5
+    push argument 0
+    pop pointer 0
+    push argument 2
+    push constant 10
+    call Math.divide 2
+    pop local 4
+    push argument 2
+    push local 4
+    push constant 10
+    call Math.multiply 2
+    sub
+    push constant 16
+    call Math.multiply 2
+    pop local 0
+    push argument 2
+    push constant 10
+    call Math.divide 2
+    push constant 16
+    call Math.multiply 2
+    pop local 1
+    push constant 16384
+    push local 1
+    push constant 32
+    call Math.multiply 2
+    add
+    push local 0
+    push constant 16
+    call Math.divide 2
+    add
+    pop local 2
+    push constant 0
+    pop local 3
+label Mining_40
+    push local 3
+    push constant 16
+    lt
+    not
+    if-goto Mining_41
+    push local 2
+    push local 3
+    push constant 32
+    call Math.multiply 2
+    add
+    push local 3
+    push argument 1
+    add
+    pop pointer 1
+    push that 0
+    call Memory.poke 2
+    pop temp 0
+    push local 3
+    push constant 1
+    add
+    pop local 3
+    goto Mining_40
+label Mining_41
+    push constant 0
+    return
+function Mining.clearTile 0
+    push argument 0
+    pop pointer 0
+    push argument 1
+    push this 1
+    add
+    push constant 0
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push argument 1
+    push this 2
+    add
+    push constant 0
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 0
+    return
+function Mining.canMove 1
+    push argument 0
+    pop pointer 0
+    push argument 1
+    push constant 10
+    call Math.multiply 2
+    push argument 2
+    add
+    pop local 0
+    push local 0
+    push this 2
+    add
+    pop pointer 1
+    push that 0
+    push constant 0
+    eq
+    not
+    if-goto Mining_43
+    push constant 1
+    neg
+    return
+    goto Mining_42
+label Mining_43
+label Mining_42
+    push local 0
+    push this 2
+    add
+    pop pointer 1
+    push that 0
+    push constant 1
+    gt
+    not
+    if-goto Mining_45
+    push constant 1
+    neg
+    return
+    goto Mining_44
+label Mining_45
+label Mining_44
+    push constant 0
+    return
+function Mining.drawTile 2
+    push argument 0
+    pop pointer 0
+    push argument 1
+    push this 2
+    add
+    pop pointer 1
+    push that 0
+    pop local 0
+    push argument 1
+    push this 1
+    add
+    pop pointer 1
+    push that 0
+    pop local 1
+    push local 0
+    push constant 1
+    eq
+    not
+    if-goto Mining_47
+    push pointer 0
+    call Sprites.getRock 0
+    push argument 1
+    call Mining.drawSprite 3
+    pop temp 0
+    goto Mining_46
+label Mining_47
+    push local 1
+    push constant 1
+    neg
+    eq
+    not
+    if-goto Mining_49
+    push pointer 0
+    call Sprites.getTNT 0
+    push argument 1
+    call Mining.drawSprite 3
+    pop temp 0
+    goto Mining_48
+label Mining_49
+    push local 1
+    push constant 1
+    gt
+    not
+    if-goto Mining_51
+    push pointer 0
+    call Sprites.getGem1 0
+    push argument 1
+    call Mining.drawSprite 3
+    pop temp 0
+    goto Mining_50
+label Mining_51
+label Mining_50
+label Mining_48
+label Mining_46
+    push constant 0
+    return
+function Mining.getHidden 0
+    push argument 0
+    pop pointer 0
+    push argument 1
+    push this 1
+    add
+    pop pointer 1
+    push that 0
+    return
+function Mining.drawScore 0
+    push argument 0
+    pop pointer 0
+    push constant 0
+    push constant 24
+    call Output.moveCursor 2
+    pop temp 0
+    push this 16
+    call Output.printString 1
+    pop temp 0
+    push constant 1
+    push constant 24
+    call Output.moveCursor 2
+    pop temp 0
+    push this 17
+    call Output.printString 1
+    pop temp 0
+    push constant 2
+    push constant 24
+    call Output.moveCursor 2
+    pop temp 0
+    push this 18
+    call Output.printString 1
+    pop temp 0
+    push constant 4
+    push constant 24
+    call Output.moveCursor 2
+    pop temp 0
+    push this 10
+    call Output.printString 1
+    pop temp 0
+    push this 4
+    call Output.printInt 1
+    pop temp 0
+    push constant 6
+    push constant 24
+    call Output.moveCursor 2
+    pop temp 0
+    push this 11
+    call Output.printString 1
+    pop temp 0
+    push this 5
+    call Output.printInt 1
+    pop temp 0
+    push constant 8
+    push constant 24
+    call Output.moveCursor 2
+    pop temp 0
+    push this 12
+    call Output.printString 1
+    pop temp 0
+    push this 6
+    call Output.printInt 1
+    pop temp 0
+    push constant 10
+    push constant 24
+    call Output.moveCursor 2
+    pop temp 0
+    push this 13
+    call Output.printString 1
+    pop temp 0
+    push this 7
+    call Output.printInt 1
+    pop temp 0
+    push constant 12
+    push constant 24
+    call Output.moveCursor 2
+    pop temp 0
+    push this 14
+    call Output.printString 1
+    pop temp 0
+    push this 8
+    call Output.printInt 1
+    pop temp 0
+    push constant 15
+    push constant 24
+    call Output.moveCursor 2
+    pop temp 0
+    push this 15
+    call Output.printString 1
+    pop temp 0
+    push pointer 0
+    call Mining.getScore 1
+    call Output.printInt 1
+    pop temp 0
+    push constant 0
+    return

@@ -1,0 +1,92 @@
+class Game {
+
+    field Mining mining;
+    field Player player;
+
+    constructor Game new() {
+        var Game this;
+
+        let this = Memory.alloc(2); // allocate memory for 2 fields: mining, player
+        let mining = Mining.new(); // create a new Mining game
+        let player = Player.new(mining); // create a new Player
+
+        return this;
+    }
+
+    method void triggerGameOver() {
+    do Screen.clearScreen();
+    do Output.moveCursor(5, 10);
+    do Output.printString("GAME OVER");
+    return;
+    }
+
+    method void run() {
+    var boolean running;
+    var int event;
+    var int i;
+    var int score;
+
+    let running = true;
+
+    while (running) { // game loop
+
+        let event = player.handleInput(mining);
+
+        // detect TNT
+        if (event = -1) {
+            let running = false;
+        }
+
+        if (player.atExit()) {
+            let running = false;
+        }
+
+        // ONLY draw while still playing
+        if (running) {
+            do Screen.clearScreen();
+            do mining.drawMap();
+            do player.draw();
+            do mining.drawScore();
+            do Sys.wait(80);
+        }
+    }
+
+    //  GAME HAS ENDED — DRAW FINAL SCREEN ONCE
+    do Screen.clearScreen();
+
+    if (event = -1) {
+
+        let i = 0;
+
+        while (i < 3) {
+            do Screen.clearScreen();
+            do Sys.wait(80);
+
+            do mining.drawMap();
+            do player.draw();
+            do Sys.wait(80);
+
+            let i = i + 1;
+        }
+
+        do Sys.wait(400);
+        let running = false;
+        do triggerGameOver();
+    }
+    else {
+        do Output.moveCursor(5,10);
+        do Output.printString("CONGRATS! YOU WIN!");
+        let score = mining.getScore();
+        do Output.moveCursor(7,10);
+        do Output.printString("FINAL SCORE: ");
+        do Output.printInt(score);
+    }
+
+    // keep screen visible
+    while (Keyboard.keyPressed() = 0) {
+        do Sys.wait(10);
+    }
+
+    return;
+}
+}

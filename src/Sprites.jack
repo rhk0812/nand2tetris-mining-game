@@ -1,0 +1,289 @@
+class Sprites {
+    static Array rock;
+    static Array gem1;
+    static Array gem2;
+    static Array gem3;
+    static Array gem4;
+    static Array gem5;
+    static Array tnt;
+    static Array empty;
+
+    static Array player;
+    static Array playerRight;
+    static Array playerLeft;
+    static Array playerUp;
+    static Array exit;
+
+    function Array getEmpty() {
+        return empty;
+    }
+
+    function Array getRock() {
+        return rock;
+    }
+
+    function Array getTNT() {
+        return tnt;
+    }
+
+    function Array getGem1() { return gem1; }
+    function Array getGem2() { return gem2; }
+    function Array getGem3() { return gem3; }
+    function Array getGem4() { return gem4; }
+    function Array getGem5() { return gem5; }
+    function Array getPlayer() { return player; }
+    function Array getPlayerRight() { return playerRight; }
+    function Array getPlayerLeft() { return playerLeft; }
+    function Array getPlayerUp() { return playerUp; }
+    function Array getExit() { return exit; }
+
+    function void init() {
+        // Draw empty tiles(subtle dirt texture) ---
+        let empty = Array.new(16);
+        let empty[0]  = 0;      // ................
+        let empty[1]  = 32;     // .....#.........
+        let empty[2]  = 0;      // ................
+        let empty[3]  = 4;      // ..#............
+        let empty[4]  = 0;      // ................
+        let empty[5]  = 64;     // .#.............
+        let empty[6]  = 0;      // ................
+        let empty[7]  = 2;      // ......#........
+        let empty[8]  = 0;      // ................
+        let empty[9]  = 16;     // ....#..........
+        let empty[10] = 0;      // ................
+        let empty[11] = 1;      // ...............#
+        let empty[12] = 0;      // ................
+        let empty[13] = 8;      // ...#...........
+        let empty[14] = 0;      // ................
+        let empty[15] = 0;      // ................
+
+
+        // Draw Rock Sprite
+        let rock = Array.new(16);
+        let rock[0] = 0;
+        let rock[1] = 0;
+        let rock[2] = 224;
+        let rock[3] = 496;
+        let rock[4] = 1016;
+        let rock[5] = 2040;
+        let rock[6] = 2044;
+        let rock[7] = 4092;
+        let rock[8] = 4092;
+        let rock[9] = 8188;
+        let rock[10] = 8188;
+        let rock[11] = 4092;
+        let rock[12] = 2040;
+        let rock[13] = 1008;
+        let rock[14] = 0;
+        let rock[15] = 0;
+
+        //Draw TNT Sprite
+        let tnt = Array.new(16);
+        let tnt[0] = 256;
+        let tnt[1] = 1664;
+        let tnt[2] = 2176;
+        let tnt[3] = 4576;
+        let tnt[4] = 10720;
+        let tnt[5] = 5104;
+        let tnt[6] = 2040;
+        let tnt[7] = 4060;
+        let tnt[8] = 4092;
+        let tnt[9] = 4092;
+        let tnt[10] = 4092;
+        let tnt[11] = 4092;
+        let tnt[12] = 2040;
+        let tnt[13] = 2040;
+        let tnt[14] = 1008;
+        let tnt[15] = 0;
+
+        //Draw Gem1 - Diamond
+        let gem1 = Array.new(16);
+        let gem1[0] = 0;
+        let gem1[1] = 0;
+        let gem1[2] = 0;
+        let gem1[3] = 992;
+        let gem1[4] = 1360;
+        let gem1[5] = 2600;
+        let gem1[6] = 5140;
+        let gem1[7] = 13334;
+        let gem1[8] = 8188;
+        let gem1[9] = 2600;
+        let gem1[10] = 1360;
+        let gem1[11] = 672;
+        let gem1[12] = 320;
+        let gem1[13] = 128;
+        let gem1[14] = 0;
+        let gem1[15] = 0;
+
+        //Draw Gem2 - Ruby
+        let gem2 = Array.new(16);
+        let gem2[0] = 0;
+        let gem2[1] = 128;
+        let gem2[2] = 448;
+        let gem2[3] = 736;
+        let gem2[4] = 1360;
+        let gem2[5] = 2728;
+        let gem2[6] = 5140;
+        let gem2[7] = 15022;
+        let gem2[8] = 5140;
+        let gem2[9] = 2728;
+        let gem2[10] = 1360;
+        let gem2[11] = 672;
+        let gem2[12] = 320;
+        let gem2[13] = 128;
+        let gem2[14] = 0;
+        let gem2[15] = 0;
+
+        //Draw Gem3 - Emerald
+        let gem3 = Array.new(16);
+        let gem3[0] = 0;
+        let gem3[1] = 128;
+        let gem3[2] = 320;
+        let gem3[3] = 672;
+        let gem3[4] = 1360;
+        let gem3[5] = 2920;
+        let gem3[6] = 2600;
+        let gem3[7] = 2728;
+        let gem3[8] = 2728;
+        let gem3[9] = 2600;
+        let gem3[10] = 2920;
+        let gem3[11] = 1360;
+        let gem3[12] = 672;
+        let gem3[13] = 320;
+        let gem3[14] = 128;
+        let gem3[15] = 0;
+
+        //Draw Gem4 - Amerthyst
+        let gem4 = Array.new(16);
+        let gem4[0] = 0;
+        let gem4[1] = 0;
+        let gem4[2] = 60;
+        let gem4[3] = 76;
+        let gem4[4] = 212;
+        let gem4[5] = 292;
+        let gem4[6] = 600;
+        let gem4[7] = 1168;
+        let gem4[8] = 2336;
+        let gem4[9] = 6720;
+        let gem4[10] = 9344;
+        let gem4[11] = 11008;
+        let gem4[12] = 12800;
+        let gem4[13] = 15360;
+        let gem4[14] = 0;
+        let gem4[15] = 0;
+
+        //Draw Gem5 - Sapphire
+        let gem5 = Array.new(16);
+        let gem5[0] = 0;
+        let gem5[1] = 0;
+        let gem5[2] = 2032;
+        let gem5[3] = 2600;
+        let gem5[4] = 5092;
+        let gem5[5] = 9234;
+        let gem5[6] = 14862;
+        let gem5[7] = 10506;
+        let gem5[8] = 10378;
+        let gem5[9] = 14414;
+        let gem5[10] = 9266;
+        let gem5[11] = 5092;
+        let gem5[12] = 2600;
+        let gem5[13] = 2032;
+        let gem5[14] = 0;
+        let gem5[15] = 0;
+
+        //player facing left
+        let playerLeft = Array.new(16);
+        let playerLeft[0]  = 0;
+        let playerLeft[1]  = 1008;
+        let playerLeft[2]  = 1032;
+        let playerLeft[3]  = 2052;
+        let playerLeft[4]  = 4098;
+        let playerLeft[5]  = 4386;
+        let playerLeft[6]  = 4386;
+        let playerLeft[7]  = 4386;
+        let playerLeft[8]  = 2052;
+        let playerLeft[9]  = 1032;
+        let playerLeft[10] = 1008;
+        let playerLeft[11] = 528;
+        let playerLeft[12] = 656;
+        let playerLeft[13] = 656;
+        let playerLeft[14] = 1008;
+        let playerLeft[15] = 0;
+
+        //player facing right
+        let playerRight = Array.new(16);
+        let playerRight[0]  = 0;
+        let playerRight[1]  = 2016;
+        let playerRight[2]  = 2064;
+        let playerRight[3]  = 4104;
+        let playerRight[4]  = 8196;
+        let playerRight[5]  = 9476;
+        let playerRight[6]  = 9476;
+        let playerRight[7]  = 9476;
+        let playerRight[8]  = 4104;
+        let playerRight[9]  = 2064;
+        let playerRight[10] = 2016;
+        let playerRight[11] = 1056;
+        let playerRight[12] = 1312;
+        let playerRight[13] = 1312;
+        let playerRight[14] = 2016;
+        let playerRight[15] = 0;
+
+        //player facing front
+        let player = Array.new(16);
+        let player[0]  = 0;
+        let player[1]  = 2016;
+        let player[2]  = 2064;
+        let player[3]  = 4104;
+        let player[4]  = 8196;
+        let player[5]  = 8356;
+        let player[6]  = 8356;
+        let player[7]  = 8356;
+        let player[8]  = 4104;
+        let player[9]  = 2064;
+        let player[10] = 2016;
+        let player[11] = 1056;
+        let player[12] = 1184;
+        let player[13] = 1184;
+        let player[14] = 2016;
+        let player[15] = 0;
+
+        let playerUp = Array.new(16);
+        let playerUp[0]  = 0;
+        let playerUp[1]  = 2016;
+        let playerUp[2]  = 2064;
+        let playerUp[3]  = 4104;
+        let playerUp[4]  = 8196;
+        let playerUp[5]  = 8196;
+        let playerUp[6]  = 8196;
+        let playerUp[7]  = 8196;
+        let playerUp[8]  = 4104;
+        let playerUp[9]  = 2064;
+        let playerUp[10] = 2016;
+        let playerUp[11] = 1056;
+        let playerUp[12] = 1184;
+        let playerUp[13] = 1184;
+        let playerUp[14] = 2016;
+        let playerUp[15] = 0;
+
+        let exit = Array.new(16);
+        let exit[0]  = -1;
+        let exit[1]  = -2017;
+        let exit[2]  = -4081;
+        let exit[3]  = -8185;
+        let exit[4]  = -16381;
+        let exit[5]  = -32767;
+        let exit[6]  = -17747;
+        let exit[7]  = -28091;
+        let exit[8]  = -28083;
+        let exit[9]  = -28091;
+        let exit[10] = -27987;
+        let exit[11] = -32767;
+        let exit[12] = -32767;
+        let exit[13] = -32767;
+        let exit[14] = -32767;
+        let exit[15] = -32767;
+
+      return;
+}
+}

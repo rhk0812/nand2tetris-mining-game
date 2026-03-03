@@ -1,0 +1,154 @@
+class Player {
+
+    field int row;
+    field int col;
+    field int dir;   // 0=up,1=right,2=down,3=left
+    field int gems;
+    field Mining world;
+    field int prevRow;
+    field int prevCol;
+
+    constructor Player new(Mining w) {
+    var Player this;
+
+    let this = Memory.alloc(7);   // ← MUST match field count
+
+    let world = w;
+    let row = 0;
+    let col = 0;
+    let dir = 3;
+    let gems = 0;
+    let prevRow = row;
+    let prevCol = col;
+
+    return this;
+    }
+    
+    method void draw() {
+    var int index;
+    var Array sprite;
+
+    let index = row * 10 + col;
+
+    // choose sprite based on direction
+    if (dir = 0) { let sprite = Sprites.getPlayerUp(); }
+    if (dir = 1) { let sprite = Sprites.getPlayerRight(); }
+    if (dir = 2) { let sprite = Sprites.getPlayerLeft(); }
+    if (dir = 3) { let sprite = Sprites.getPlayer(); }
+
+    // ONLY draw player
+    do world.drawSprite(sprite, index);
+
+    return;
+    }
+
+    method int handleInput(Mining map) {
+    var int key;
+    var int result;
+
+    let result = 0;
+    let key = Keyboard.keyPressed();
+
+    if (key = 131) { let dir = 0;  do move(map); } //up
+    if (key = 132) { let dir = 1;  do move(map);} //right
+    if (key = 133) { let dir = 2;  do move(map);} //left
+    if (key = 130) { let dir = 3;  do move(map);} //left
+
+    if (key = 32) { //press space to break block in front of player
+        let result = breakBlock(map);
+    }
+    
+    // wait until key released
+    while (~(Keyboard.keyPressed() = 0)) {
+        do Sys.wait(5);
+    }
+    return result;
+    }
+
+    method int frontIndex() {
+        var int r, c;
+
+        let r = row;
+        let c = col;
+
+        if (dir = 0) { let r = r - 1; }
+        if (dir = 1) { let c = c + 1; }
+        if (dir = 2) { let r = r + 1; }
+        if (dir = 3) { let c = c - 1; }
+
+        // bounds check
+        if ((r < 0) | (r > 9)) { return -1; }
+        if ((c < 0) | (c > 9)) { return -1; }
+
+        return (r * 10 + c);
+    }
+
+    method void move(Mining map) {
+    var int newRow, newCol, idx, value;
+
+    let newRow = row;
+    let newCol = col;
+
+    // compute next position
+    if (dir = 0) { let newRow = row - 1; }
+    if (dir = 1) { let newCol = col + 1; }
+    if (dir = 2) { let newRow = row + 1; }
+    if (dir = 3) { let newCol = col - 1; }
+
+    // bounds check (10x10 grid)
+    if ((newRow < 0) | (newRow > 9)) { return; }
+    if ((newCol < 0) | (newCol > 9)) { return; }
+
+    // only move if tile is walkable
+    if (map.canMove(newRow, newCol)) {
+
+        // move player
+        let row = newRow;
+        let col = newCol;
+
+        // check tile stepped on
+        // prevent leaving map
+        if ((row < 0) | (row > 9) | (col < 0) | (col > 9)) {
+            return;
+        }
+
+        let idx = row * 10 + col;
+        let value = map.getHidden(idx);
+        if (value = 0) {
+            return;
+        }
+        // collect gem
+        if (value > 1) {
+            let gems = gems + 1;
+            do map.clearTile(idx);
+        }
+    }
+
+    return;
+    }
+
+    method int breakBlock(Mining map) {
+    var int idx;
+    var int value;
+    var int r, c;
+
+    let idx = frontIndex();
+
+    if (idx = -1) { return 0; }
+    // convert index back to row/col
+    let r = idx / 10;
+    let c = idx - (r * 10);
+
+    // bounds check
+    if ((r < 0) | (r > 9)) { return 0; }
+    if ((c < 0) | (c > 9)) { return 0; }
+
+    let value = map.rock_state(idx);
+
+    return value;
+}
+
+    method boolean atExit() { //check if player is at the exit tile
+    return (row = 9) & (col = 9);
+}
+}
